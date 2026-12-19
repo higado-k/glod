@@ -1,0 +1,228 @@
+/* =========================================================
+   GLÖD HOT DOGS · Hoja de estilos (Tema Neón Retro & Dark)
+   Enfoque MOBILE FIRST
+   ========================================================= */
+
+/* 1. Variables de color basadas en GLÖD */
+:root {
+  --fondo: #090D1A;         /* Azul marino profundo noche */
+  --fondo-tarjeta: #121B33; /* Azul oscuro para elementos */
+  --borde-neon: #FF6600;    /* Naranja neón de GLÖD */
+  --rojo-neon: #E61E00;     /* Rojo incandescente */
+  --mostaza: #FFB700;       /* Amarillo mostaza brillante */
+  --texto-blanco: #FFFFFF;
+  --texto-suave: #A3B3D4;
+  --wa: #25D366;            /* Verde WhatsApp */
+  --radio: 12px;
+  --sombra-neon: 0 0 15px rgba(255, 102, 0, 0.25);
+  --sombra-neon-fuerte: 0 0 25px rgba(255, 102, 0, 0.45);
+}
+
+/* 2. Reset básico */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--texto-blanco);
+  background: var(--fondo);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); color: #FFF; text-shadow: 0 0 10px rgba(255, 102, 0, 0.3); }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); color: var(--mostaza); text-align: center; text-shadow: 0 0 8px rgba(255, 183, 0, 0.3); }
+h3 { color: #FFF; font-size: 1.25rem; }
+
+a { color: var(--borde-neon); text-decoration: none; }
+
+.contenedor { width: min(1100px, 92%); margin-inline: auto; }
+
+/* 3. Header */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(9, 13, 26, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--borde-neon);
+}
+.header__barra {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem; padding: .65rem 0;
+}
+.logo {
+  display: flex; align-items: center; gap: .6rem;
+  font-weight: 800; font-size: 1.25rem; color: #FFF;
+}
+.logo span { color: var(--mostaza); }
+.logo small { display: block; font-size: 0.7rem; color: #FFF; letter-spacing: 2px; margin-top: -3px; }
+.logo__img {
+  border-radius: 6px;
+  border: 1px solid var(--borde-neon);
+  object-fit: cover;
+}
+.nav { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+.nav a { text-decoration: none; font-weight: 700; color: #FFF; font-size: .95rem; text-transform: uppercase; }
+.nav a:hover { color: var(--mostaza); text-shadow: 0 0 5px var(--mostaza); }
+
+/* 4. Hero */
+.hero { padding: 3rem 0; background: radial-gradient(circle at 80% 20%, #16213E 0%, var(--fondo) 100%); }
+.hero__contenido { display: grid; gap: 2rem; align-items: center; }
+.etiqueta {
+  display: inline-block; margin: 0 0 1rem; padding: .4rem .9rem;
+  background: var(--rojo-neon); color: #fff; border-radius: 999px;
+  font-size: .75rem; font-weight: 800; letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(230, 30, 0, 0.5);
+}
+.hero__texto p { color: var(--texto-suave); font-size: 1.1rem; margin-bottom: 1.5rem; }
+.hero__imagen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radio);
+  border: 2px solid var(--borde-neon);
+  box-shadow: var(--sombra-neon-fuerte);
+}
+
+/* 5. Botones */
+.btn {
+  display: block; padding: .9rem 1.6rem; margin-top: 1rem;
+  border-radius: 999px; font-weight: 800; text-transform: uppercase;
+  text-align: center; font-size: 0.95rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+  letter-spacing: 0.5px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
+.btn--wa { background: var(--wa); color: #fff; }
+.btn--grande { font-size: 1.1rem; padding: 1.1rem 2rem; width: fit-content; margin-inline: auto; }
+
+/* 6. Secciones */
+.seccion { padding: 4rem 0; }
+.seccion--oscura { background: #060912; border-top: 1px solid rgba(255,102,0,0.15); border-bottom: 1px solid rgba(255,102,0,0.15); }
+.seccion__intro { text-align: center; max-width: 600px; margin: -.25rem auto 2.5rem; color: var(--texto-suave); font-size: 1rem; }
+
+/* 7. Menú con Grid e imágenes de GLÖD */
+.menu { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+
+.producto {
+  background: var(--fondo-tarjeta);
+  border-radius: var(--radio);
+  border: 1px solid rgba(255, 102, 0, 0.2);
+  box-shadow: var(--sombra-neon);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.producto:hover {
+  transform: translateY(-4px);
+  border-color: var(--borde-neon);
+  box-shadow: var(--sombra-neon-fuerte);
+}
+
+.producto--destacado {
+  border: 2px solid var(--mostaza);
+}
+.producto__etiqueta {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--mostaza); color: #000;
+  font-size: 0.75rem; font-weight: 900;
+  padding: .3rem .7rem; border-radius: 4px;
+  z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.producto__img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #090D1A;
+}
+.producto__img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.producto:hover .producto__img-wrap img {
+  transform: scale(1.04);
+}
+
+.producto__info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.producto__info p { margin: 0; font-size: .92rem; color: var(--texto-suave); }
+
+.precio-grupo {
+  margin-top: auto;
+  display: flex;
+  gap: 1rem;
+  padding-top: .75rem;
+}
+.precio-grupo .precio {
+  font-size: 0.95rem; font-weight: 600; color: var(--texto-suave);
+}
+.precio-grupo .precio span {
+  font-size: 1.15rem; font-weight: 800; color: var(--mostaza);
+  display: block;
+}
+
+.precio {
+  margin-top: auto !important;
+  padding-top: .75rem;
+  font-weight: 800;
+  color: var(--mostaza);
+  font-size: 1.3rem;
+}
+.precio__nota { font-size: 0.85rem; font-weight: 400; color: var(--texto-suave); margin-left: 0.4rem; }
+
+/* 8. Nosotros y Pedidos */
+.nosotros { text-align: center; }
+.nosotros p { max-width: 720px; margin: 0 auto; font-size: 1.1rem; color: var(--texto-suave); }
+
+.pedidos__tarjeta {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-neon);
+  box-shadow: var(--sombra-neon-fuerte);
+  border-radius: var(--radio);
+  padding: 2rem;
+  text-align: center;
+}
+.pedidos__destacado {
+  color: var(--mostaza); font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;
+}
+.pedidos__info-grid {
+  display: grid; gap: 1.5rem; text-align: left; margin: 1.5rem 0 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;
+}
+.pedidos__info-grid h3 { font-size: 1.1rem; color: var(--mostaza); margin-bottom: .4rem; }
+.pedidos__info-grid p { color: var(--texto-suave); font-size: .95rem; margin: .2rem 0; }
+
+/* 9. Footer */
+.footer { background: #050810; border-top: 2px solid var(--borde-neon); color: var(--texto-suave); padding: 2rem 0; font-size: .85rem; text-align: center; }
+.footer p { margin: 0; }
+
+/* 10. Botón flotante de WhatsApp */
+.wa-flotante {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 20;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--wa); color: #fff; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+/* =========================================================
+   MEDIA QUERY: de tablet en adelante (768 px o más)
+   ========================================================= */
+@media (min-width: 768px) {
+  .hero { padding: 5rem 0; }
+  .hero__contenido { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+  .menu { grid-template-columns: repeat(3, 1fr); }
+  .pedidos__info-grid { grid-template-columns: 1fr 1fr; }
+  .wa-flotante { display: none; }
+  .btn { display: inline-block; }
+}
